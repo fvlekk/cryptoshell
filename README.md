@@ -8,6 +8,10 @@ Projet éducatif de cybersécurité simulant les mécanismes d'un ransomware —
 
 ## Aperçu
 
+TP noté de sécurité informatique (L3 Informatique, Université de Perpignan, 2026). Le but est de comprendre comment une attaque se déroule pour savoir la repérer et revenir en arrière : la phase 6 contient un scanner d'infection et un outil de restauration. L'analyse complète est dans le [rapport](rapport.pdf).
+
+Le chiffrement est un simple XOR, choisi pour sa lisibilité. Il n'a aucune valeur cryptographique.
+
 CryptoShell est structuré en 6 phases progressives couvrant le cycle complet d'une attaque par ransomware :
 
 | Phase | Sujet | Contenu |
@@ -99,7 +103,7 @@ cd phase6
 ## Structure du projet
 
 ```
-Cryptoshell/
+cryptoshell/
 ├── phase1/          # Reconnaissance
 │   ├── setup_lab.sh
 │   └── recon.sh
@@ -121,53 +125,6 @@ Cryptoshell/
 │   └── recovery.sh
 └── rapport.pdf      # Rapport du projet
 ```
-
----
-
-## Déploiement & utilisation
-
-CryptoShell est un projet de scripts Bash — aucun serveur ni build requis.
-
-### Utilisation locale (Linux / macOS / WSL)
-
-```bash
-# 1. Cloner le repo
-git clone https://github.com/fvlekk/cryptoshell.git
-cd cryptoshell
-
-# 2. Rendre tous les scripts exécutables
-chmod +x */*.sh
-
-# 3. Lancer une phase (exemple phase 3)
-cd phase3
-./setup_lab.sh      # Crée l'environnement de test isolé
-./cryptoshell.sh lab
-```
-
-> Chaque phase crée son propre répertoire `data/` ou `lab/` temporaire. Rien n'est modifié en dehors du dossier de la phase.
-
-### Prérequis système
-
-Les outils suivants doivent être disponibles (présents par défaut sur Linux) :
-
-```bash
-which xxd uuidgen find tr fold   # vérifier la disponibilité
-```
-
-Sur Ubuntu/Debian si manquants :
-```bash
-sudo apt install xxd uuid-runtime
-```
-
-### Environnement recommandé
-
-| Environnement | Compatible |
-|---------------|------------|
-| Linux natif | Oui |
-| macOS | Oui |
-| WSL2 (Windows) | Oui |
-| Git Bash (Windows) | Partiel (`xxd` peut manquer) |
-| Docker | Oui — `docker run -it --rm ubuntu bash` |
 
 ---
 
